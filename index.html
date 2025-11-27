@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Frame Experience</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-curvedimage-component/dist/aframe-curvedimage-component.min.js"></script>
+  </head>
+  <body>
+    <a-scene background="color: #ffffff">
+      <a-assets>
+        <img
+          id="rustyColor"
+          src="Aframe%20Lecture%201/06-IMGs/rusty_metal_grid_diff_4k.jpg"
+        />
+        <img
+          id="rustyDisp"
+          src="Aframe%20Lecture%201/06-IMGs/rusty_metal_grid_disp_4k.png"
+        />
+        <img
+          id="metal"
+          src="Aframe%20Lecture%201/06-IMGs/Metal049C_1K-JPG/Metal049C_1K-JPG_Color.jpg"
+        />
+        <img
+          id="metal-NRM"
+          src="Aframe%20Lecture%201/06-IMGs/Metal049C_1K-JPG/Metal049C_1K-JPG_NormalGL.jpg"
+        />
+        <img
+          id="metal-RGH"
+          src="Aframe%20Lecture%201/06-IMGs/Metal049C_1K-JPG/Metal049C_1K-JPG_Roughness.jpg"
+        />
+
+        <img
+          id="brick"
+          src="Aframe%20Lecture%201/06-IMGs/broken_brick_wall_diff_4k.jpg"
+        />
+        <img
+          id="brick-NRM"
+          src="Aframe%20Lecture%201/06-IMGs/broken_brick_wall_disp_4k.png"
+        />
+        <img
+          id="L09-img-01"
+          src="Aframe%20Lecture%201/06-IMGs/broken_brick_wall_diff_4k.jpg"
+        />
+      </a-assets>
+
+      <a-box
+        color="#FFFFFF"
+        src="#rustyColor"
+        normal-map="#rustyDisp"
+        normal-scale="1 -1"
+        roughness="0.5"
+        width="4"
+        height="4"
+        depth="4"
+        position="-2 1.5 -9"
+        scale="-1 1 1"
+        side="double"
+      >
+      </a-box>
+
+      <a-box
+        material="color: #FFFFFF; src: #brick; repeat: 2 2; normal-map: #brick-NRM; normal-scale: 1 -1; roughness: 0.9"
+        width="4"
+        height="4"
+        depth="4"
+        position="2 1.5 -9"
+        scale="-1 1 1"
+        side="double"
+      >
+      </a-box>
+
+      <a-sphere
+        material="color: #0000AA; roughness: 0.2; shader: standard"
+        radius="0.5"
+        position="-2 1.5 -8"
+      ></a-sphere>
+      <a-sphere
+        material="color: #AA0000; shader: flat; opacity: 0.5"
+        radius="0.5"
+        position="2 1.5 -8"
+      ></a-sphere>
+
+      <a-image
+        src="#L09-img-01"
+        position="0 1.5 -3"
+        width="1"
+        height="0.75"
+      ></a-image>
+
+      <a-curvedimage
+        src="#L09-img-01"
+        theta-length="90"
+        theta-start="135"
+        radius="0.707"
+        height="0.833"
+        position="0 1.5 0"
+        scale="3 3 3"
+      ></a-curvedimage>
+      <a-cylinder
+        color="#616161"
+        height="0.1"
+        radius="15"
+        segments-radial="48"
+        position="0 0.05 -5"
+      ></a-cylinder>
+    </a-scene>
+  </body>
+</html>
